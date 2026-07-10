@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Report - Workout Monitoring</title>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="navbar glass-panel">
+      <div class="logo">
+        <i class="ph-fill ph-barbell"></i> Workout<span>Monitoring</span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item" data-target="home"><i class="ph ph-house"></i> Home</li>
+        <li class="nav-item" data-target="plan"><i class="ph ph-calendar-check"></i> Plan</li>
+        <li class="nav-item" data-target="diet"><i class="ph ph-apple-logo"></i> Diet Plan</li>
+        <li class="nav-item" data-target="log"><i class="ph ph-notebook"></i> Log</li>
+        <li class="nav-item active" data-target="report"><i class="ph ph-chart-line-up"></i> Report</li>
+        <li class="nav-item" data-target="profile"><i class="ph ph-user"></i> Profile</li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <div id="theme-toggle"
+          style="cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: transform 0.3s;"
+          title="Toggle Light/Dark Theme">
+          <i class="ph-fill ph-sun text-gold" id="theme-icon"></i>
+        </div>
+        <div class="logout" onclick="window.location.href='login.html'" style="cursor: pointer;">
+          <i class="ph ph-sign-out"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <!-- Report Section -->
+      <section id="report" class="view active">
+        <div class="section-header glass-panel glow-purple flex-between">
+          <div>
+            <h1>Health Report</h1>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Track and analyze your vital health
+              metrics.</p>
+          </div>
+          <div class="action-buttons" style="display: flex; gap: 1rem;">
+            <button class="btn" style="background: rgba(255,255,255,0.1); color: white;" id="btn-edit-health"><i
+                class="ph ph-pencil-simple"></i> Edit Health Info</button>
+            <button class="btn primary" id="btn-generate"><i class="ph ph-file-text"></i> Generate
+              Report</button>
+          </div>
+        </div>
+
+        <!-- Form View -->
+        <div class="glass-panel" style="padding: 3rem 2rem; margin-bottom: 2rem;" id="report-form-view">
+          <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="margin-bottom: 2rem; text-align: center; font-size: 1.5rem; color: var(--accent-purple);">
+              <i class="ph ph-heartbeat"></i> Enter Health Information
+            </h3>
+            <form class="health-form" id="health-report-form">
+              <div class="form-group">
+                <label>Body Temperature</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-thermometer"></i>
+                  <input type="text" class="form-control has-icon" id="report-temp" placeholder="e.g. 36.5 °C">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Heart Rate</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-activity"></i>
+                  <input type="text" class="form-control has-icon" id="report-heart" placeholder="e.g. 72 bpm">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Blood Pressure</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-drop"></i>
+                  <input type="text" class="form-control has-icon" id="report-bp" placeholder="e.g. 120/80 mmHg">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Blood Group</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-first-aid"></i>
+                  <input type="text" class="form-control has-icon" id="report-blood-group" placeholder="e.g. O+">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Sugar Level</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-test-tube"></i>
+                  <input type="text" class="form-control has-icon" id="report-sugar" placeholder="e.g. 90 mg/dL">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Sleep Hours</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-moon"></i>
+                  <input type="text" class="form-control has-icon" id="report-sleep" placeholder="e.g. 7 hours">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Water Intake Per Day</label>
+                <div class="input-with-icon">
+                  <i class="ph ph-drop"></i>
+                  <input type="text" class="form-control has-icon" id="report-water" placeholder="e.g. 2.5 Liters">
+                </div>
+              </div>
+              <div style="text-align: center; margin-top: 2.5rem;">
+                <button type="button" class="btn success" id="btn-save-health-info"
+                  style="width: 250px; justify-content: center; font-size: 1.1rem;"><i class="ph ph-floppy-disk"></i>
+                  Save Info</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Results View -->
+        <div class="glass-panel" style="padding: 2rem; margin-bottom: 2rem; display: none;" id="report-results-view">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+            <i class="ph ph-clipboard-text"></i> Diagnostic Results
+          </h3>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Observed Value</th>
+                  <th>Normal Range</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-blue font-medium">Body Temperature</td>
+                  <td class="text-pink font-bold" id="res-temp">36.8°C</td>
+                  <td>36.5°C - 37.5°C</td>
+                  <td id="status-temp"><span class="status-indicator status-normal"><i class="ph-fill ph-check-circle"></i> Normal</span></td>
+                </tr>
+                <tr>
+                  <td class="text-blue font-medium">Heart Rate</td>
+                  <td class="text-success font-bold" id="res-heart">74 bpm</td>
+                  <td>60 - 100 bpm</td>
+                  <td id="status-heart"><span class="status-indicator status-normal"><i class="ph-fill ph-check-circle"></i> Normal</span></td>
+                </tr>
+                <tr>
+                  <td class="text-blue font-medium">Blood Pressure</td>
+                  <td class="text-pink font-bold" id="res-bp">120 mmHg</td>
+                  <td>&lt;120/80 mmHg</td>
+                  <td id="status-bp"><span class="status-indicator status-normal"><i class="ph-fill ph-check-circle"></i> Normal</span></td>
+                </tr>
+                <tr>
+                  <td class="text-blue font-medium">Blood Sugar</td>
+                  <td class="text-success font-bold" id="res-sugar">120 mg/dL</td>
+                  <td>70 - 140 mg/dL</td>
+                  <td id="status-sugar"><span class="status-indicator status-normal"><i class="ph-fill ph-check-circle"></i> Normal</span></td>
+                </tr>
+                <tr>
+                  <td class="text-blue font-medium">Sleep Duration</td>
+                  <td class="text-gold font-bold" id="res-sleep">7.5 hours</td>
+                  <td>7 - 9 hours</td>
+                  <td id="status-sleep"><span class="status-indicator status-normal"><i class="ph-fill ph-check-circle"></i> Normal</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

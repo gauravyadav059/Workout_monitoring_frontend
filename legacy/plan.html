@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Schedule - Workout Monitoring</title>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="navbar glass-panel">
+      <div class="logo">
+        <i class="ph-fill ph-barbell"></i> Workout<span>Monitoring</span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item" data-target="home"><i class="ph ph-house"></i> Home</li>
+        <li class="nav-item active" data-target="plan"><i class="ph ph-calendar-check"></i> Plan</li>
+        <li class="nav-item" data-target="diet"><i class="ph ph-apple-logo"></i> Diet Plan</li>
+        <li class="nav-item" data-target="log"><i class="ph ph-notebook"></i> Log</li>
+        <li class="nav-item" data-target="report"><i class="ph ph-chart-line-up"></i> Report</li>
+        <li class="nav-item" data-target="profile"><i class="ph ph-user"></i> Profile</li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <div id="theme-toggle"
+          style="cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: transform 0.3s;"
+          title="Toggle Light/Dark Theme">
+          <i class="ph-fill ph-sun text-gold" id="theme-icon"></i>
+        </div>
+        <div class="logout" onclick="window.location.href='login.html'" style="cursor: pointer;">
+          <i class="ph ph-sign-out"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <!-- Plan Section -->
+      <section id="plan" class="view active">
+        <div class="section-header glass-panel glow-blue" style="text-align: center;">
+          <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Workout Schedule</h1>
+          <p style="color: white; font-weight: 500; font-size: 1.1rem;">AI-Generated fitness plan</p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <button class="btn primary" id="btn-open-plan-modal"><i class="ph ph-magic-wand"></i> Generate New
+            Plan</button>
+        </div>
+
+        <!-- Results List -->
+        <div style="display: none;" id="plan-results-container">
+          <div class="plan-list" id="plan-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AI Plan Modal -->
+  <div class="modal-overlay" id="ai-plan-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header glow-blue"
+        style="padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border);">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;"><i class="ph ph-robot text-blue"></i> AI
+          Fitness Consultation</h3>
+        <button class="close-btn" id="btn-close-modal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-body" style="padding: 2.5rem; text-align: center;">
+        <div
+          style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border);">
+          <p style="font-size: 1.1rem; color: var(--text-main); margin: 0;">Based on your profile, I suggest
+            working out <strong class="text-blue">5 days</strong> per week.</p>
+        </div>
+        <p style="margin-bottom: 1rem; color: var(--text-muted);">How many days will you commit to?</p>
+        <input type="number" class="form-control"
+          style="width: 100px; text-align: center; margin: 0 auto; display: block; font-size: 1.2rem; font-weight: bold;"
+          value="5" min="1" max="7" id="plan-days-input">
+        <button class="btn success mt-3 w-100" style="justify-content: center; margin-top: 2rem;"
+          id="btn-generate-plan"><i class="ph ph-check-circle"></i> Generate Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

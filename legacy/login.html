@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FitTrack Pro</title>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('dark-bg.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Glowing Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .orb-purple {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-purple);
+            top: 20%;
+            left: 20%;
+        }
+
+        .orb-blue {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            bottom: 20%;
+            right: 20%;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            z-index: 10;
+            position: relative;
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .auth-container.login-glow {
+            border-color: rgba(131, 56, 236, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(131, 56, 236, 0.25);
+        }
+
+        .auth-container.signup-glow {
+            border-color: rgba(6, 214, 160, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(6, 214, 160, 0.25);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding-bottom: 0.75rem;
+            text-align: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-tab.active.login-tab {
+            color: var(--accent-purple);
+            border-bottom-color: var(--accent-purple);
+        }
+
+        .auth-tab.active.signup-tab {
+            color: var(--accent-green);
+            border-bottom-color: var(--accent-green);
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 1.2rem;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <div class="orb orb-purple"></div>
+        <div class="orb orb-blue"></div>
+
+        <div class="auth-container glass-panel login-glow" id="auth-container">
+            <div class="auth-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 0.5rem;">
+                    <i class="ph-fill ph-barbell"></i>
+                    Workout<span>Monitoring</span>
+                </div>
+                <p class="text-muted">Your Premium Fitness Companion</p>
+            </div>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active login-tab" id="tab-login" onclick="switchTab('login')">Login</div>
+                <div class="auth-tab signup-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form active" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="login-email" class="form-control has-icon"
+                            placeholder="name@example.com" required value="gaurav@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="login-password" class="form-control has-icon" placeholder="••••••••"
+                            required value="password123">
+                    </div>
+                </div>
+                <button type="submit" class="btn primary w-100" style="margin-top: 1rem;">
+                    Sign In <i class="ph ph-sign-in"></i>
+                </button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="form-signup" class="auth-form" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="signup-name" class="form-control has-icon" placeholder="Your Name"
+                            required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="signup-email" class="form-control has-icon"
+                            placeholder="name@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="signup-password" class="form-control has-icon" placeholder="••••••••"
+                            required>
+                    </div>
+                </div>
+                <button type="submit" class="btn success w-100" style="margin-top: 1rem;">
+                    Create Account <i class="ph ph-user-plus"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            const container = document.getElementById('auth-container');
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+            const formLogin = document.getElementById('form-login');
+            const formSignup = document.getElementById('form-signup');
+            const orbPurple = document.querySelector('.orb-purple');
+
+            if (mode === 'login') {
+                container.className = 'auth-container glass-panel login-glow';
+                tabLogin.classList.add('active');
+                tabSignup.classList.remove('active');
+                formLogin.classList.add('active');
+                formSignup.classList.remove('active');
+                if (orbPurple) {
+                    orbPurple.style.background = 'var(--accent-purple)';
+                    orbPurple.style.opacity = '0.15';
+                }
+            } else {
+                container.className = 'auth-container glass-panel signup-glow';
+                tabSignup.classList.add('active');
+                tabLogin.classList.remove('active');
+                formSignup.classList.add('active');
+                formLogin.classList.remove('active');
+                if (orbPurple) {
+                    orbPurple.style.background = 'var(--accent-green)';
+                    orbPurple.style.opacity = '0.15';
+                }
+            }
+        }
+
+        function handleAuth(event) {
+            event.preventDefault();
+            // Transition redirect
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

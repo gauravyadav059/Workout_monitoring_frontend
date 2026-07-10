@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Log - Workout Monitoring</title>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="navbar glass-panel">
+      <div class="logo">
+        <i class="ph-fill ph-barbell"></i> Workout<span>Monitoring</span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item" data-target="home"><i class="ph ph-house"></i> Home</li>
+        <li class="nav-item" data-target="plan"><i class="ph ph-calendar-check"></i> Plan</li>
+        <li class="nav-item" data-target="diet"><i class="ph ph-apple-logo"></i> Diet Plan</li>
+        <li class="nav-item active" data-target="log"><i class="ph ph-notebook"></i> Log</li>
+        <li class="nav-item" data-target="report"><i class="ph ph-chart-line-up"></i> Report</li>
+        <li class="nav-item" data-target="profile"><i class="ph ph-user"></i> Profile</li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <div id="theme-toggle"
+          style="cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: transform 0.3s;"
+          title="Toggle Light/Dark Theme">
+          <i class="ph-fill ph-sun text-gold" id="theme-icon"></i>
+        </div>
+        <div class="logout" onclick="window.location.href='login.html'" style="cursor: pointer;">
+          <i class="ph ph-sign-out"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <!-- Log Section -->
+      <section id="log" class="view active">
+        <div class="section-header glass-panel glow-purple" style="text-align: center; padding: 2rem 1rem;">
+          <h1 style="font-size: 2.5rem; margin-bottom: 0;">Add Log</h1>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <!-- Today Workout -->
+          <div
+            style="display: inline-block; background: var(--accent-purple); color: white; padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; margin-bottom: 1rem; box-shadow: 0 0 15px rgba(131, 56, 236, 0.4);">
+            Today workout
+          </div>
+
+          <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem;">
+            <div class="table-container">
+              <table class="custom-table" style="text-align: center;">
+                <thead>
+                  <tr>
+                    <th style="text-align: center; font-weight: 600;"><i class="ph-fill ph-calendar-blank text-purple"
+                        style="margin-right: 4px;"></i> Date</th>
+                    <th style="text-align: center; font-weight: 600;"><i class="ph-fill ph-sun text-purple"
+                        style="margin-right: 4px;"></i> Day
+                    </th>
+                    <th style="text-align: center; font-weight: 600;"><i
+                        class="ph-fill ph-person-simple-run text-orange" style="margin-right: 4px;"></i> Cardio</th>
+                    <th style="text-align: center; font-weight: 600;"><i class="ph-fill ph-barbell text-blue"
+                        style="margin-right: 4px;"></i>
+                      Strength</th>
+                    <th style="text-align: center; font-weight: 600;"><i class="ph-fill ph-flower-lotus text-green"
+                        style="margin-right: 4px;"></i> Yoga</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-blue font-medium">2026-05-16</td>
+                    <td>Day 5</td>
+                    <td><input type="number" class="form-control"
+                        style="width: 80px; padding: 0.4rem; text-align: center; margin: 0 auto;" placeholder="min"
+                        min="0"></td>
+                    <td><input type="number" class="form-control"
+                        style="width: 80px; padding: 0.4rem; text-align: center; margin: 0 auto;" placeholder="min"
+                        min="0"></td>
+                    <td><input type="number" class="form-control"
+                        style="width: 80px; padding: 0.4rem; text-align: center; margin: 0 auto;" placeholder="min"
+                        min="0"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <button class="btn success"
+                style="padding: 0.6rem 3rem; font-size: 1.1rem; justify-content: center; box-shadow: 0 0 15px rgba(6, 214, 160, 0.3);">Add</button>
+            </div>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid rgba(0, 180, 216, 0.3); margin: 3rem 0;">
+
+          <!-- Previous Workout -->
+          <div
+            style="display: inline-block; background: var(--accent-purple); color: white; padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; margin-bottom: 1rem; box-shadow: 0 0 15px rgba(131, 56, 236, 0.4);">
+            Previous workout
+          </div>
+
+          <div class="plan-list" id="log-list">
+            <!-- Log Card 1 -->
+            <div class="plan-day-card glass-panel">
+              <div class="day-info">
+                <span class="day-badge">Day 4</span>
+                <span class="date-text"
+                  style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">2026-05-15</span>
+              </div>
+              <div class="workouts-container">
+                <div class="workout-item orange-accent">
+                  <i class="ph-fill ph-person-simple-run"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Cardio</span>
+                    <span class="badge-sm orange cardio-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="workout-item blue-accent">
+                  <i class="ph-fill ph-barbell"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Strength</span>
+                    <span class="badge-sm blue strength-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="workout-item green-accent">
+                  <i class="ph-fill ph-flower-lotus"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Yoga</span>
+                    <span class="badge-sm green yoga-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-icon edit-btn" title="Edit Log"><i class="ph ph-pencil-simple"></i></button>
+                <button class="btn-icon text-success save-btn hidden" title="Save Log"><i
+                    class="ph ph-check-circle"></i></button>
+              </div>
+            </div>
+
+            <!-- Log Card 2 -->
+            <div class="plan-day-card glass-panel">
+              <div class="day-info">
+                <span class="day-badge">Day 3</span>
+                <span class="date-text"
+                  style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">2026-05-14</span>
+              </div>
+              <div class="workouts-container">
+                <div class="workout-item orange-accent">
+                  <i class="ph-fill ph-person-simple-run"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Cardio</span>
+                    <span class="badge-sm orange cardio-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="workout-item blue-accent">
+                  <i class="ph-fill ph-barbell"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Strength</span>
+                    <span class="badge-sm blue strength-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="workout-item green-accent">
+                  <i class="ph-fill ph-flower-lotus"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Yoga</span>
+                    <span class="badge-sm green yoga-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-icon edit-btn" title="Edit Log"><i class="ph ph-pencil-simple"></i></button>
+                <button class="btn-icon text-success save-btn hidden" title="Save Log"><i
+                    class="ph ph-check-circle"></i></button>
+              </div>
+            </div>
+
+            <!-- Log Card 3 -->
+            <div class="plan-day-card glass-panel">
+              <div class="day-info">
+                <span class="day-badge">Day 2</span>
+                <span class="date-text"
+                  style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">2026-05-13</span>
+              </div>
+              <div class="workouts-container">
+                <div class="workout-item orange-accent">
+                  <i class="ph-fill ph-person-simple-run"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Cardio</span>
+                    <span class="badge-sm orange cardio-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="workout-item blue-accent">
+                  <i class="ph-fill ph-barbell"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Strength</span>
+                    <span class="badge-sm blue strength-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="workout-item green-accent">
+                  <i class="ph-fill ph-flower-lotus"></i>
+                  <div class="workout-details">
+                    <span class="workout-name">Yoga</span>
+                    <span class="badge-sm green yoga-val">30 min</span>
+                    <select class="edit-input hidden glass-select-sm">
+                      <option>0 min</option>
+                      <option selected>30 min</option>
+                      <option>45 min</option>
+                      <option>60 min</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-icon edit-btn" title="Edit Log"><i class="ph ph-pencil-simple"></i></button>
+                <button class="btn-icon text-success save-btn hidden" title="Save Log"><i
+                    class="ph ph-check-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Workout Monitoring</title>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="navbar glass-panel">
+      <div class="logo">
+        <i class="ph-fill ph-barbell"></i> Workout<span>Monitoring</span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item" data-target="home"><i class="ph ph-house"></i> Home</li>
+        <li class="nav-item" data-target="plan"><i class="ph ph-calendar-check"></i> Plan</li>
+        <li class="nav-item" data-target="diet"><i class="ph ph-apple-logo"></i> Diet Plan</li>
+        <li class="nav-item" data-target="log"><i class="ph ph-notebook"></i> Log</li>
+        <li class="nav-item" data-target="report"><i class="ph ph-chart-line-up"></i> Report</li>
+        <li class="nav-item active" data-target="profile"><i class="ph ph-user"></i> Profile</li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <div id="theme-toggle"
+          style="cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: transform 0.3s;"
+          title="Toggle Light/Dark Theme">
+          <i class="ph-fill ph-sun text-gold" id="theme-icon"></i>
+        </div>
+        <div class="logout" onclick="window.location.href='login.html'" style="cursor: pointer;">
+          <i class="ph ph-sign-out"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <!-- Profile Section -->
+      <section id="profile" class="view active">
+        <div class="section-header glass-panel glow-blue">
+          <h1>User Profile</h1>
+          <p style="color: var(--text-muted); margin-top: 0.5rem;">Manage your personal and health
+            information.</p>
+        </div>
+
+        <div class="form-grid">
+          <!-- Basic Info -->
+          <div class="glass-panel" style="padding: 2rem;">
+            <h3
+              style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="ph ph-identification-card text-blue" style="font-size: 1.5rem;"></i> Basic Info
+            </h3>
+            <form id="profile-basic-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" id="profile-name" value="John Doe">
+              </div>
+              <div class="form-group">
+                <label>Age</label>
+                <input type="number" class="form-control" id="profile-age" value="28">
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select class="glass-select" id="profile-gender">
+                  <option selected>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Height</label>
+                <input type="text" class="form-control" id="profile-height" value="180 cm">
+              </div>
+              <div class="form-group">
+                <label>Weight</label>
+                <input type="text" class="form-control" id="profile-weight" value="75 kg">
+              </div>
+              <div class="form-group">
+                <label>Address</label>
+                <input type="text" class="form-control" id="profile-address" value="123 Fitness Street, NY">
+              </div>
+              <div class="form-group">
+                <label>Diet Preference</label>
+                <div class="diet-preference-grid">
+                  <div class="pref-pill active" data-value="Flexitarianism">Flexitarianism</div>
+                  <div class="pref-pill" data-value="Pescatarianism">Pescatarianism</div>
+                  <div class="pref-pill" data-value="Lacto-ovo-vegetarianism">Lacto-ovo-vegetarianism</div>
+                  <div class="pref-pill" data-value="Lacto-vegetarianism">Lacto-vegetarianism</div>
+                  <div class="pref-pill" data-value="Ovo-vegetarianism">Ovo-vegetarianism</div>
+                  <div class="pref-pill" data-value="Veganism">Veganism</div>
+                </div>
+                <input type="hidden" id="basic-diet-input" value="Flexitarianism">
+              </div>
+              <button type="button" class="btn success mt-3 w-100" id="btn-update-profile" style="justify-content: center;">Update
+                Details</button>
+            </form>
+          </div>
+
+          <!-- Health Info Summary -->
+          <div class="glass-panel" style="padding: 2rem;">
+            <h3
+              style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="ph ph-heartbeat text-pink" style="font-size: 1.5rem;"></i> Health Info Summary
+            </h3>
+            <form>
+              <div class="form-group">
+                <label>Body Temperature</label>
+                <input type="text" class="form-control readonly-field" id="summary-temp" value="36.8 °C" readonly>
+              </div>
+              <div class="form-group">
+                <label>Heart Rate</label>
+                <input type="text" class="form-control readonly-field" id="summary-heart" value="72 bpm" readonly>
+              </div>
+              <div class="form-group">
+                <label>Blood Pressure</label>
+                <input type="text" class="form-control readonly-field" id="summary-bp" value="120/80 mmHg" readonly>
+              </div>
+              <div class="form-group">
+                <label>Blood Group</label>
+                <input type="text" class="form-control readonly-field" id="summary-blood-group" value="O+" readonly>
+              </div>
+              <div class="form-group">
+                <label>Sugar Level</label>
+                <input type="text" class="form-control readonly-field" id="summary-sugar" value="95 mg/dL" readonly>
+              </div>
+              <div class="form-group">
+                <label>Sleep Hours</label>
+                <input type="text" class="form-control readonly-field" id="summary-sleep" value="7.5 hours" readonly>
+              </div>
+              <div class="form-group">
+                <label>Water Intake</label>
+                <input type="text" class="form-control readonly-field" id="summary-water" value="2.5 Liters" readonly>
+              </div>
+              <button type="button" class="btn primary mt-3 w-100" style="justify-content: center;"
+                onclick="window.location.href='report.html'">Edit
+                Health Records</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

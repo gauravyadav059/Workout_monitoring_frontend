@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Monitoring - Premium System</title>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="navbar glass-panel">
+      <div class="logo">
+        <i class="ph-fill ph-barbell"></i> Workout<span>Monitoring</span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item active" data-target="home"><i class="ph ph-house"></i> Home</li>
+        <li class="nav-item" data-target="plan"><i class="ph ph-calendar-check"></i> Plan</li>
+        <li class="nav-item" data-target="diet"><i class="ph ph-apple-logo"></i> Diet Plan</li>
+        <li class="nav-item" data-target="log"><i class="ph ph-notebook"></i> Log</li>
+        <li class="nav-item" data-target="report"><i class="ph ph-chart-line-up"></i> Report</li>
+        <li class="nav-item" data-target="profile"><i class="ph ph-user"></i> Profile</li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <div id="theme-toggle"
+          style="cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: transform 0.3s;"
+          title="Toggle Light/Dark Theme">
+          <i class="ph-fill ph-sun text-gold" id="theme-icon"></i>
+        </div>
+        <div class="logout" onclick="window.location.href='login.html'" style="cursor: pointer;">
+          <i class="ph ph-sign-out"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <!-- Home Section -->
+      <section id="home" class="view active">
+        <div class="section-header glass-panel glow-purple flex-between">
+          <div>
+            <h1>Dashboard</h1>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Welcome back! Here's your fitness
+              overview.</p>
+          </div>
+          <div class="date-badge glass-panel" style="padding: 0.5rem 1rem; border-radius: 8px;">
+            <i class="ph ph-calendar-blank" style="color: var(--accent-purple); margin-right: 0.5rem;"></i>
+            Today, May 15
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- BMI Card -->
+          <div class="card glass-panel">
+            <div class="card-header">
+              <div class="icon-box purple"><i class="ph ph-person"></i></div>
+              <h3>BMI Profile</h3>
+            </div>
+            <div class="card-body row-flex">
+              <div class="bmi-info">
+                <p class="label">Your BMI</p>
+                <h2 class="bmi-value">23.1</h2>
+                <span class="badge success">Normal</span>
+                <p class="sub-text" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Healthy
+                  range: 18.5 - 24.9</p>
+                <button class="btn primary mt-3"
+                  onclick="document.querySelector('[data-target=\'profile\']').click();">Update Stats
+                  <i class="ph ph-arrow-right"></i></button>
+              </div>
+              <div class="bmi-graphic">
+                <i class="ph-duotone ph-clipboard-text"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analysis Card -->
+          <div class="card glass-panel">
+            <div class="card-header flex-between">
+              <div class="flex-align" style="display: flex; gap: 1rem; align-items: center;">
+                <div class="icon-box gold"><i class="ph ph-trophy"></i></div>
+                <h3>Workout Analysis</h3>
+              </div>
+              <span class="badge" style="background: rgba(255,255,255,0.1);">Group: 21-25</span>
+            </div>
+            <div class="card-body">
+              <div class="rank-display">
+                <i class="ph-fill ph-trophy text-gold"></i>
+                <h2>Rank <span class="text-gold">#2</span></h2>
+                <p class="muted" style="color: var(--text-muted); font-size: 0.9rem;">Group Workout
+                  Ranking</p>
+              </div>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <div class="stat-value text-purple"><i class="ph ph-trend-up"></i> 310</div>
+                  <p class="muted" style="color: var(--text-muted); font-size: 0.85rem;">Your Avg
+                    Weekly Mins</p>
+                  <p class="text-success text-sm" style="font-size: 0.75rem; margin-top: 0.25rem;">+18
+                    above age group avg</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                  <div class="stat-value text-pink">262</div>
+                  <p class="muted" style="color: var(--text-muted); font-size: 0.85rem;">Age Group Avg
+                    Mins</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Card -->
+          <div class="card glass-panel wide-card">
+            <div class="card-header flex-between">
+              <div class="flex-align" style="display: flex; gap: 1rem; align-items: center;">
+                <div class="icon-box blue"><i class="ph ph-chart-line-up"></i></div>
+                <h3>Workout Performance</h3>
+              </div>
+              <select class="glass-select">
+                <option>Last 7 Days</option>
+                <option>Last 30 Days</option>
+                <option>This Year</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today Plan -->
+          <div class="card glass-panel wide-card" style="margin-bottom: 2rem;">
+            <div class="card-header flex-between">
+              <div class="flex-align" style="display: flex; gap: 1rem; align-items: center;">
+                <div class="icon-box green"><i class="ph ph-calendar"></i></div>
+                <h3>Today Plan</h3>
+              </div>
+              <a href="#" class="link-primary text-blue"
+                style="text-decoration: none; display: flex; align-items: center; gap: 0.25rem;">view
+                full plan <i class="ph ph-caret-right"></i></a>
+            </div>
+            <div class="plan-cards" style="margin-top: 1rem;">
+              <div class="plan-card orange">
+                <div class="icon-circle"><i class="ph ph-person-simple-run"></i></div>
+                <h4>Cardio</h4>
+                <span class="time-badge">30 min</span>
+              </div>
+              <div class="plan-card blue">
+                <div class="icon-circle"><i class="ph ph-barbell"></i></div>
+                <h4>Strength</h4>
+                <span class="time-badge">30 min</span>
+              </div>
+              <div class="plan-card green">
+                <div class="icon-circle"><i class="ph ph-flower-lotus"></i></div>
+                <h4>Yoga</h4>
+                <span class="time-badge">30 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
